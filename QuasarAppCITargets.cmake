@@ -266,10 +266,10 @@ function(addTests name testExec)
         set(prop_name "ARCHIVE_OUTPUT_DIRECTORY")
     endif()
 
-    get_target_property(output_dir ${target_name} ${prop_name})
+    get_target_property(output_dir ${testExec} ${prop_name})
 
     if(NOT output_dir)
-        get_target_property(output_dir ${target_name} ${CMAKE_CURRENT_BINARY_DIR})
+        get_target_property(output_dir ${testExec} ${CMAKE_CURRENT_BINARY_DIR})
     endif()
 
     set(EXEC_TEST "${output_dir}/${testExec}")
