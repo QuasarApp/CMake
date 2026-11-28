@@ -181,11 +181,32 @@ function(addTestsArg name testExec arg)
         return()
     endif(TARGET test${name})
 
-    set(EXEC_TEST "${CMAKE_CURRENT_BINARY_DIR}/${testExec}")
+
+    get_target_property(target_type ${testExec} TYPE)
+
+    if(target_type STREQUAL "EXECUTABLE")
+        set(prop_name "RUNTIME_OUTPUT_DIRECTORY")
+    elseif(target_type STREQUAL "SHARED_LIBRARY")
+        if(WIN32)
+            set(prop_name "RUNTIME_OUTPUT_DIRECTORY")
+        else()
+            set(prop_name "LIBRARY_OUTPUT_DIRECTORY")
+        endif()
+    elseif(target_type STREQUAL "STATIC_LIBRARY")
+        set(prop_name "ARCHIVE_OUTPUT_DIRECTORY")
+    endif()
+
+    get_target_property(output_dir ${target_name} ${prop_name})
+
+    if(NOT output_dir)
+        get_target_property(output_dir ${target_name} ${CMAKE_CURRENT_BINARY_DIR})
+    endif()
+
+    set(EXEC_TEST "${output_dir}/${testExec}")
     set(RUN_CMD "${DIR_FOR_TESTING}/${name}/${testExec}.sh")
 
     if (WIN32)
-        set(EXEC_TEST "${CMAKE_CURRENT_BINARY_DIR}/${testExec}.exe")
+        set(EXEC_TEST "${output_dir}/${testExec}.exe")
         set(RUN_CMD "${DIR_FOR_TESTING}/${name}/${testExec}.exe")
 
     endif (WIN32)
@@ -230,11 +251,32 @@ function(addTests name testExec)
 
     endif(TARGET test${name})
 
-    set(EXEC_TEST "${CMAKE_CURRENT_BINARY_DIR}/${testExec}")
+
+    get_target_property(target_type ${testExec} TYPE)
+
+    if(target_type STREQUAL "EXECUTABLE")
+        set(prop_name "RUNTIME_OUTPUT_DIRECTORY")
+    elseif(target_type STREQUAL "SHARED_LIBRARY")
+        if(WIN32)
+            set(prop_name "RUNTIME_OUTPUT_DIRECTORY")
+        else()
+            set(prop_name "LIBRARY_OUTPUT_DIRECTORY")
+        endif()
+    elseif(target_type STREQUAL "STATIC_LIBRARY")
+        set(prop_name "ARCHIVE_OUTPUT_DIRECTORY")
+    endif()
+
+    get_target_property(output_dir ${target_name} ${prop_name})
+
+    if(NOT output_dir)
+        get_target_property(output_dir ${target_name} ${CMAKE_CURRENT_BINARY_DIR})
+    endif()
+
+    set(EXEC_TEST "${output_dir}/${testExec}")
     set(RUN_CMD "${DIR_FOR_TESTING}/${name}/${testExec}.sh")
 
     if (WIN32)
-        set(EXEC_TEST "${CMAKE_CURRENT_BINARY_DIR}/${testExec}.exe")
+        set(EXEC_TEST "${output_dir}/${testExec}.exe")
         set(RUN_CMD "${DIR_FOR_TESTING}/${name}/${testExec}.exe")
 
     endif (WIN32)
