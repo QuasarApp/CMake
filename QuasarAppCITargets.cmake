@@ -199,7 +199,8 @@ function(addTestsArg name testExec arg)
     get_target_property(output_dir ${target_name} ${prop_name})
 
     if(NOT output_dir OR output_dir MATCHES "-NOTFOUND$")
-        get_target_property(output_dir ${target_name} ${CMAKE_CURRENT_BINARY_DIR})
+        set(output_dir ${CMAKE_CURRENT_BINARY_DIR})
+
     endif()
 
     set(EXEC_TEST "${output_dir}/${testExec}")
@@ -268,8 +269,8 @@ function(addTests name testExec)
 
     get_target_property(output_dir ${testExec} ${prop_name})
 
-    if(NOT output_dir OR output_dir MATCHES "-NOTFOUND$")
-        get_target_property(output_dir ${testExec} ${CMAKE_CURRENT_BINARY_DIR})
+    if(NOT output_dir OR output_dir MATCHES "-NOTFOUND")
+        set(output_dir ${CMAKE_CURRENT_BINARY_DIR})
     endif()
 
     set(EXEC_TEST "${output_dir}/${testExec}")
@@ -285,8 +286,9 @@ function(addTests name testExec)
         deployTest${name}
         COMMAND cqtdeployer clear -bin ${EXEC_TEST} -qmake ${QT_QMAKE_EXECUTABLE} -targetDir ${DIR_FOR_TESTING}/${name} -libDir \"${CMAKE_BINARY_DIR},${QT_ROOT_DIR}\" -recursiveDepth 5
         COMMENT "Deploy Test: cqtdeployer clear -bin ${EXEC_TEST} -qmake ${QT_QMAKE_EXECUTABLE} -targetDir ${DIR_FOR_TESTING}/${name} -libDir ${CMAKE_BINARY_DIR},${QT_ROOT_DIR} -recursiveDepth 5"
-    )
+        DEPENDS all
 
+    )
 
 ADD_CUSTOM_TARGET(
     test${name}
