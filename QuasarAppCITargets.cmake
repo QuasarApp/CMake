@@ -198,7 +198,7 @@ function(addTestsArg name testExec arg)
 
     get_target_property(output_dir ${target_name} ${prop_name})
 
-    if(NOT output_dir)
+    if(NOT output_dir OR output_dir MATCHES "-NOTFOUND$")
         get_target_property(output_dir ${target_name} ${CMAKE_CURRENT_BINARY_DIR})
     endif()
 
@@ -268,7 +268,7 @@ function(addTests name testExec)
 
     get_target_property(output_dir ${testExec} ${prop_name})
 
-    if(NOT output_dir)
+    if(NOT output_dir OR output_dir MATCHES "-NOTFOUND$")
         get_target_property(output_dir ${testExec} ${CMAKE_CURRENT_BINARY_DIR})
     endif()
 
